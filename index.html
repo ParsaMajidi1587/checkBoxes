@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #ffc600;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding-top: 40px;
+    }
+
+    .inbox {
+      background: #fff;
+      width: 360px;
+      border-radius: 6px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      padding: 14px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .item:last-child {
+      border-bottom: none;
+    }
+
+    .item input {
+      margin-right: 14px;
+      cursor: pointer;
+    }
+
+    .item p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    input:checked + p {
+      text-decoration: line-through;
+      color: #999;
+    }
+  </style>
+<body>
+     <div class="inbox">
+    <div class="item">
+      <input type="checkbox">
+      <p>This is an inbox layout.</p>
+    </div>
+    <div class="item">
+      <input type="checkbox">
+      <p>Check one item</p>
+    </div>
+    <div class="item">
+      <input type="checkbox">
+      <p>Hold down your Shift key</p>
+    </div>
+    <div class="item">
+      <input type="checkbox">
+      <p>Check a lower item</p>
+    </div>
+    <div class="item">
+      <input type="checkbox">
+      <p>Everything in between should also be set to checked</p>
+    </div>
+    <div class="item">
+      <input type="checkbox">
+      <p>Try do it without any libraries</p>
+    </div>
+    <div class="item">
+      <input type="checkbox">
+      <p>Just regular JavaScript</p>
+    </div>
+    <div class="item">
+      <input type="checkbox">
+      <p>Good Luck!</p>
+    </div>
+    <div class="item">
+      <input type="checkbox">
+      <p>Another CheckBox</p>
+    </div>
+</div>
+</body>
+<script>
+    const inputs = document.querySelectorAll('.inbox input[type="checkbox"]')
+    let lastChecked
+    function handleCheck(e){
+        let inBetween = false
+       if(e.shiftKey && this.checked){
+        inputs.forEach(checkBoxes =>{
+            if(checkBoxes == this || checkBoxes == lastChecked){
+                inBetween = !inBetween
+            }
+            if(inBetween){
+                checkBoxes.checked = true
+            }
+        })
+       }
+       lastChecked = this 
+    }
+    inputs.forEach(item=> item.addEventListener('click',handleCheck))
+</script>
+</html>
